@@ -22,7 +22,7 @@ Lần đầu, database tự nạp dữ liệu demo: 200 khách hàng, khoảng 7
 
 Mở terminal thứ hai tại thư mục frontend:
 
-    cd frontend
+    cd frontend-v2
     Copy-Item .env.example .env
     npm ci
     npm run dev
@@ -34,7 +34,7 @@ Frontend mặc định dùng API tại http://localhost:3000. Nếu dùng CMD, l
 - Backend: backend/README.md
 - Danh sách API và realtime: backend/docs/INTERFACES.md
 - Ma trận kiểm thử: backend/docs/TEST_MATRIX.md
-- Frontend: frontend/README.md
+- Frontend: frontend-v2/README.md
 
 Các module demo gồm quản lý sản phẩm/tồn kho, giỏ và đơn đa nhà bán, COD/mock/MoMo sandbox, voucher,
 đánh giá đơn đã giao, tracking mã vận đơn, chat khách–shop realtime, thông báo/dashboard và trợ lý AI.
@@ -65,3 +65,4 @@ chọn dịch vụ lưu trữ có backup nếu cần giữ dữ liệu ổn đ�
 - Thanh toán có COD, mock gateway và tùy chọn MoMo sandbox; giao dịch production cần thông tin merchant production.
 - AI đã có giao diện, API, tool tìm sản phẩm/giỏ hàng và adapter Gemini. Mặc định `LLM_PROVIDER=mock`;
   xem `backend/README.md` để bật Gemini bằng secret ở backend.
+

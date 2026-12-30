@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 function Fail($m) { Write-Host "`n[LỖI] $m" -ForegroundColor Red; Read-Host "Nhấn Enter để đóng"; exit 1 }
 function Step($m) { Write-Host "`n==> $m" -ForegroundColor Cyan }
@@ -40,26 +40,18 @@ for ($i = 0; $i -lt 120; $i++) {
 if (-not $ok) { Fail "Backend chưa sẵn sàng sau 10 phút. Chạy 'docker compose logs api' trong thư mục backend để xem lỗi." }
 Write-Host "Backend OK" -ForegroundColor Green
 
-Step "Chuẩn bị frontend"
-Set-Location "$root\frontend"
+Step "Chuẩn bị frontend mới"
+Set-Location "$root\frontend-v2"
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 if (-not (Test-Path 'node_modules\.bin\vite.cmd')) { npm ci; if ($LASTEXITCODE -ne 0) { Fail "npm ci báo lỗi." } }
-
-Step "Mở frontend"
-$oldPreview = docker ps -aq --filter 'name=^ecommerce-ai-web-preview$'
-if ($oldPreview) { docker rm -f ecommerce-ai-web-preview | Out-Null }
-Start-Process cmd -ArgumentList '/k', 'title ShopVi frontend && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort' -WorkingDirectory "$root\frontend"
+Step "Mở frontend mới"
+Start-Process cmd -ArgumentList '/k', 'title ShopVi frontend v2 && npm run dev' -WorkingDirectory "$root\frontend-v2"
 $webReady = $false
 for ($i = 0; $i -lt 30; $i++) {
-  try {
-    $page = Invoke-WebRequest http://localhost:5173 -UseBasicParsing -TimeoutSec 2
-    if ($page.Content -match '/@vite/client') { $webReady = $true; break }
-  } catch {}
+  try { $page = Invoke-WebRequest http://localhost:5174 -UseBasicParsing -TimeoutSec 2; if ($page.Content -match '/@vite/client') { $webReady = $true; break } } catch {}
   Start-Sleep -Seconds 1
 }
-if (-not $webReady) { Fail "Frontend chưa chạy trên cổng 5173. Kiểm tra cửa sổ ShopVi frontend để xem lỗi npm/Vite." }
-Start-Process http://localhost:5173
-Write-Host "`nXong! Trình duyệt đã mở http://localhost:5173" -ForegroundColor Green
-Write-Host "Đăng nhập: customer1@shop.test / 123456  (seller1@shop.test, admin@shop.test)"
-Write-Host "Để tắt: chạy file DUNG.bat" 
+if (-not $webReady) { Fail "Frontend chưa chạy trên cổng 5174." }
+Start-Process http://localhost:5174
+Write-Host "Xong! http://localhost:5174" -ForegroundColor Green
 Read-Host "Nhấn Enter để đóng cửa sổ này (web vẫn chạy)"

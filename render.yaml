@@ -34,7 +34,11 @@ services:
           type: web
           envVarKey: RENDER_EXTERNAL_URL
       - key: LLM_PROVIDER
-        value: mock
+        value: gemini
+      - key: LLM_MODEL
+        value: gemini-3.5-flash-lite
+      - key: LLM_API_KEY
+        sync: false
       - key: MOMO_ENABLED
         value: "false"
       - key: MOMO_API_URL
@@ -59,12 +63,12 @@ services:
   - type: web
     name: ecommerce-ai-web
     runtime: static
-    rootDir: frontend
+    rootDir: frontend-v2
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     buildFilter:
       paths:
-        - frontend/**
+        - frontend-v2/**
         - render.yaml
     routes:
       - type: rewrite
@@ -89,3 +93,5 @@ databases:
     plan: free
     region: singapore
     postgresMajorVersion: "16"
+
+
